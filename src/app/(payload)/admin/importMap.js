@@ -28,9 +28,11 @@ import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/
 import { PaymentStatusPanel as PaymentStatusPanel_6d7fef83766ffff7c2b6c039e4d8fcd9 } from '@/components/Admin/Payments/PaymentStatusPanel'
 import { PackageManagerNavLink as PackageManagerNavLink_332b95e01d0a7ca6c71bc530a48c9471 } from '@/components/Admin/PackageManager/PackageManagerNavLink'
 import { default as default_8a7ab0eb7ab5c511aba12e68480bfe5e } from '@/components/BeforeLogin'
-import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 import { PackageManagerView as PackageManagerView_df202d1cb00b857a2a4df8ca07afaefa } from '@/components/Admin/PackageManager/PackageManagerView'
+import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
+/** @type import('payload').ImportMap */
 export const importMap = {
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -62,6 +64,7 @@ export const importMap = {
   "@/components/Admin/Payments/PaymentStatusPanel#PaymentStatusPanel": PaymentStatusPanel_6d7fef83766ffff7c2b6c039e4d8fcd9,
   "@/components/Admin/PackageManager/PackageManagerNavLink#PackageManagerNavLink": PackageManagerNavLink_332b95e01d0a7ca6c71bc530a48c9471,
   "@/components/BeforeLogin#default": default_8a7ab0eb7ab5c511aba12e68480bfe5e,
-  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,
-  "@/components/Admin/PackageManager/PackageManagerView#PackageManagerView": PackageManagerView_df202d1cb00b857a2a4df8ca07afaefa
+  "@/components/Admin/PackageManager/PackageManagerView#PackageManagerView": PackageManagerView_df202d1cb00b857a2a4df8ca07afaefa,
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }
