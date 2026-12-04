@@ -25,6 +25,7 @@ import { InitTheme } from '@/providers/Theme/InitTheme'
 import { ScrollToTopFAB } from '@/components/ScrollToTopFAB'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { draftMode } from 'next/headers'
+import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 
 import './globals.css'
@@ -122,6 +123,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </PageTransitionProvider>
         </Providers>
         <Analytics />
+
+        {/* Sendiee chat widget */}
+        <Script
+          id="sendiee-chat"
+          src="https://cdn.sendiee.com/chat.v1.js"
+          data-channel="wc_ixqrmtzv2naqmh2rgxim"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )
