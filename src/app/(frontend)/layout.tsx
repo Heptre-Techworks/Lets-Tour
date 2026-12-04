@@ -18,13 +18,13 @@ import React, { Suspense } from 'react'
 import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
-import { WhatsAppFAB } from '@/components/WhatsAppFAB'
 import { GlobalPreloader } from '@/components/GlobalPreloader'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { ScrollToTopFAB } from '@/components/ScrollToTopFAB'
 import { mergeOpenGraph } from '@/utilities/mergeOpenGraph'
 import { draftMode } from 'next/headers'
+import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
 
 import './globals.css'
@@ -117,11 +117,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Header />
             <main>{children}</main>
             <Footer />
-            <WhatsAppFAB />
             <ScrollToTopFAB />
           </PageTransitionProvider>
         </Providers>
         <Analytics />
+
+        {/* Sendiee chat widget */}
+        <Script
+          id="sendiee-chat"
+          src="https://cdn.sendiee.com/chat.v1.js"
+          data-channel="wc_ixqrmtzv2naqmh2rgxim"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   )

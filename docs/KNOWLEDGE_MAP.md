@@ -250,8 +250,8 @@ Per-collection hooks live under `collections/*/hooks/` (e.g. `revalidatePackage`
 | `/next/preview`, `/next/exit-preview`, `/next/seed` | `next/` | Draft preview + seeding |
 
 Layout: [src/app/(frontend)/layout.tsx](../src/app/(frontend)/layout.tsx) mounts Header,
-Footer, `GlobalPreloader` (the "plane journey" animation), `WhatsAppFAB`, `ScrollToTopFAB`,
-theme init, `PageTransitionProvider`, and Vercel Analytics. Fonts: Geist, Inter, Roboto,
+Footer, `GlobalPreloader` (the "plane journey" animation), `ScrollToTopFAB`,
+theme init, `PageTransitionProvider`, Vercel Analytics, and the Sendiee chat widget. Fonts: Geist, Inter, Roboto,
 Amiri, Kaushan Script, Neuton, and a local NATS font.
 
 ### Caching pattern
