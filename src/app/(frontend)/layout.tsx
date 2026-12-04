@@ -18,7 +18,6 @@ import React, { Suspense } from 'react'
 import { AdminBar } from '@/components/AdminBar'
 import { Footer } from '@/Footer/Component'
 import { Header } from '@/Header/Component'
-import { WhatsAppFAB } from '@/components/WhatsAppFAB'
 import { GlobalPreloader } from '@/components/GlobalPreloader'
 import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
@@ -118,7 +117,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Header />
             <main>{children}</main>
             <Footer />
-            <WhatsAppFAB />
             <ScrollToTopFAB />
           </PageTransitionProvider>
         </Providers>
