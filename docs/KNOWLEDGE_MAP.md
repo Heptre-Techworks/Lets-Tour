@@ -181,9 +181,12 @@ Other block folders present but wired elsewhere: `Banner`, `Code`, `RelatedPosts
 `HeroSearchBlock`, `PackageHighlights`, `Form` (form-builder).
 
 ### Two important mechanisms in RenderBlocks.tsx
-1. **`serializeBlockData()`** — strips functions and flattens relationship/media objects
-   to plain data before passing server→client, while **preserving Lexical richText**
-   (objects containing a `root` key) and nested blocks (`sections`/`items`/`images`).
+1. **`serializeBlockData()`** — strips functions and slims populated relationship/media
+   documents (anything with `id` + timestamps) to `{id, url, alt, name, slug, filename}`
+   before passing server→client, while **preserving Lexical richText** (objects containing a
+   `root` key), array rows/groups, and nested blocks (`sections`/`items`/`images`/`columns`).
+   The Form block's `form` is exempt (it needs the whole form). A block component that reads
+   deeper fields of a related document must fetch them itself or be exempted here.
 2. **Context injection** — RenderBlocks accepts `packageContext`, `destinationContext`,
    `slug` and injects them into context-aware blocks so a block set to **"auto"** resolves
    its data from the current page:
@@ -251,7 +254,7 @@ Per-collection hooks live under `collections/*/hooks/` (e.g. `revalidatePackage`
 
 Layout: [src/app/(frontend)/layout.tsx](../src/app/(frontend)/layout.tsx) mounts Header,
 Footer, `GlobalPreloader` (the "plane journey" animation), `ScrollToTopFAB`,
-theme init, `PageTransitionProvider`, Vercel Analytics, and the Sendiee chat widget. Fonts: Geist, Inter, Roboto,
+theme init (always light — the public site has no dark palette; sections on dark images set `data-theme="dark"` locally), `PageTransitionProvider`, Vercel Analytics, and the Sendiee chat widget. Fonts: Geist, Inter, Roboto,
 Amiri, Kaushan Script, Neuton, and a local NATS font.
 
 ### Caching pattern
