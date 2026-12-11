@@ -48,6 +48,10 @@ const blockComponents = {
   accreditationsGrid: AccreditationsGrid,
 }
 
+// A populated relationship/upload (a Payload document) has timestamps; array rows and groups don't.
+const isPayloadDoc = (value: any) =>
+  Boolean(value?.id) && ('createdAt' in value || 'updatedAt' in value)
+
 // ✅ Helper to serialize block data safely
 function serializeBlockData(block: any) {
   // Remove non-serializable fields
@@ -61,6 +65,13 @@ function serializeBlockData(block: any) {
 
     // Skip functions
     if (typeof value === 'function') continue
+
+    // ✅ The Form block renders its fields, button label and confirmation from the full form
+    // document — flattening it below left only an empty submit button on the page.
+    if (blockType === 'formBlock' && key === 'form') {
+      serialized[key] = value
+      continue
+    }
 
     // ✅ Special handling for blocks fields (sections, items, images, etc.)
     if (key === 'sections' || key === 'items' || key === 'images' || key === 'columns') {
@@ -85,6 +96,11 @@ function serializeBlockData(block: any) {
             // ✅ Check if it's a block (has blockType)
             if (item.blockType) {
               return serializeBlockData(item)
+            }
+            // ✅ Array rows (e.g. the CTA's `links`) are kept as-is, like plain objects below.
+            // Flattening them dropped every field except id, so the CTA rendered nothing.
+            if (!isPayloadDoc(item)) {
+              return item
             }
             // For media/relationship objects, simplify
             return {

@@ -34,7 +34,7 @@ export const FormBlock: React.FC<
   } = props
 
   const formMethods = useForm({
-    defaultValues: formFromProps.fields,
+    defaultValues: formFromProps?.fields,
   })
 
   const {
@@ -136,6 +136,11 @@ export const FormBlock: React.FC<
     [router, formID, redirect, confirmationType],
   )
 
+  // Form not populated (or has no fields): render nothing rather than a lone submit button.
+  if (!formFromProps?.fields?.length) {
+    return null
+  }
+
   return (
     <div
       className="
@@ -226,7 +231,7 @@ export const FormBlock: React.FC<
                     duration-200
                   "
                 >
-                  {isLoading ? 'Submitting...' : submitButtonLabel}
+                  {isLoading ? 'Submitting...' : submitButtonLabel || 'Submit'}
                 </Button>
               </div>
             </form>
