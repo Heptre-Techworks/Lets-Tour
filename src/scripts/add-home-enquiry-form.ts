@@ -1,10 +1,14 @@
 /**
- * Adds a short enquiry form to the bottom of the home page.
+ * Adds a short enquiry form to the top of the home page (right under the hero).
  *
- * Creates a "Quick Enquiry" form (name, phone, email, message) in Forms, then appends a
- * Form Block that uses it to the home page and publishes. Safe to re-run: it reuses the
- * form if it exists and skips the page if it already has a Form Block. Editors can move
- * or edit both afterwards in the admin (Pages → home, and Forms → Quick Enquiry).
+ * Uses the "Homepage Quick Enquiry" form from Forms (or an older "Quick Enquiry" one); if
+ * neither exists it creates "Quick Enquiry" (name, phone, email, message). Then it puts a
+ * Form Block using that form first in the home page layout and publishes. Safe to re-run:
+ * it reuses the form and skips the page if it already has a Form Block. Editors can move
+ * or edit both afterwards in the admin (Pages → home, and Forms).
+ *
+ * Runs outside Next.js, where revalidatePath() throws, so revalidation hooks are skipped;
+ * the live home page picks the change up when its cache expires (within 10 minutes).
  *
  * Run (needs a working MONGODB_URI in .env):
  *   pnpm payload run src/scripts/add-home-enquiry-form.ts
@@ -13,7 +17,10 @@ import 'dotenv/config'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 
+// First match wins; the team made "Homepage Quick Enquiry" for this spot.
+const EXISTING_FORM_TITLES = ['Homepage Quick Enquiry', 'Quick Enquiry']
 const FORM_TITLE = 'Quick Enquiry'
+const NO_REVALIDATE = { disableRevalidate: true, skipRevalidation: true }
 
 const lexical = (children: any[]) => ({
   root: { type: 'root', format: '', indent: 0, version: 1, direction: 'ltr', children },
@@ -52,14 +59,15 @@ const run = async () => {
   // 1. The form
   const existing = await payload.find({
     collection: 'forms',
-    where: { title: { equals: FORM_TITLE } },
-    limit: 1,
+    where: { title: { in: EXISTING_FORM_TITLES } },
+    limit: EXISTING_FORM_TITLES.length,
     depth: 0,
   })
+  const found = EXISTING_FORM_TITLES.map((t) => existing.docs.find((d) => d.title === t)).find(Boolean)
 
-  let formId = existing.docs[0]?.id
-  if (formId) {
-    console.log(`Form "${FORM_TITLE}" already exists (${formId}), reusing it.`)
+  let formId = found?.id
+  if (found) {
+    console.log(`Using existing form "${found.title}" (${found.id}).`)
   } else {
     const notifyTo = process.env.LEAD_NOTIFICATION_EMAIL
     const form = await payload.create({
@@ -95,6 +103,7 @@ const run = async () => {
             ]
           : [],
       } as any,
+      context: NO_REVALIDATE,
     })
     formId = form.id
     console.log(`Created form "${FORM_TITLE}" (${formId}).`)
@@ -134,22 +143,23 @@ const run = async () => {
     data: {
       _status: 'published',
       layout: [
-        ...layout,
         {
           blockType: 'formBlock',
-          blockName: 'Quick enquiry',
+          blockName: 'Quick Enquiry',
           form: formId,
           enableIntro: true,
           introContent: lexical([
-            heading('Plan your next trip with us'),
-            paragraph('Share a few details and our travel experts will call you back within 24 hours.'),
+            heading('Get a free trip quote in 2 minutes'),
+            paragraph('Tell us where you want to go. Our Chennai team will WhatsApp you a plan and price.'),
           ]),
         },
+        ...layout,
       ],
     } as any,
+    context: NO_REVALIDATE,
   })
 
-  console.log('Added the enquiry form to the bottom of the home page and published it.')
+  console.log('Added the enquiry form to the top of the home page and published it.')
   process.exit(0)
 }
 
